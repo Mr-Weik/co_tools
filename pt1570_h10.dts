@@ -1,0 +1,1476 @@
+/dts-v1/;
+
+/ {
+	model = "Realtek Taurus ENG Board";
+	interrupt-parent = <0x01>;
+	compatible = "realtek,taurus";
+	#size-cells = <0x02>;
+	#address-cells = <0x02>;
+
+	wdt@f432901c {
+		reset-on-timeout;
+		reg = <0x00 0xf432901c 0x00 0x30 0x00 0xf43200c0 0x00 0x04>;
+		interrupts = <0x06>;
+		interrupt-parent = <0x0a>;
+		delay-reset = <0x86>;
+		compatible = "cortina,wdt";
+		clocks = <0x09>;
+	};
+
+	vsfc@0xf4320278 {
+		trig_sel = <0x01>;
+		status = "disabled";
+		reg = <0x00 0xf4320278 0x00 0x4c>;
+		recv_ctrl3 = <0x8080140>;
+		recv_ctrl2 = <0x88880100>;
+		recv_ctrl1 = <0xaaaa0080>;
+		div_sel = <0x00>;
+		det_recv_sel = <0x01>;
+		core_min = <0x04>;
+		core_idle_div_en = <0x01>;
+		compatible = "realtek,vsfc";
+	};
+
+	voip_ipc@0x2300000 {
+		resets = <0x11 0x12 0x11 0x14>;
+		reset-names = "pe_reset", "rcpu_reset";
+		reg = <0x00 0xf4329000 0x00 0x20 0x00 0x80000000 0x00 0x10>;
+		interrupts = <0x00>;
+		interrupt-parent = <0x0a>;
+		compatible = "cortina,voip_ipc";
+	};
+
+	usbphy@f432b020 {
+		resets = <0x11 0x0d 0x2c 0x05>;
+		reset-names = "usbcore_reset", "usb2port1_reset";
+		reg-names = "u2host_reg";
+		reg = <0x00 0xf432b020 0x00 0x18>;
+		ranges;
+		portmask = <0x03>;
+		phy_sel = <0x2d 0x2d>;
+		phy_data_verB = "revB v1.1 (2022.04.20)";
+		phy_data_verA = "revA v1.1 (2021.12.13)";
+		phandle = <0x31>;
+		compatible = "realtek,taurus-usb2phy";
+		#size-cells = <0x02>;
+		#address-cells = <0x02>;
+
+		phy_param0 {
+			phy_data_arrayB = [1f f9 6b 71 db 43 bb 26 22 26];
+			phy_data_arrayA = [1f f9 68 71 db 44 bb 25 21 25];
+			phy_data_addrB = [e0 e2 e4 e7 f4 e7 f4 e0 e0 e0];
+			phy_data_addrA = [e0 e2 e4 e7 f4 e7 f4 e0 e0 e0];
+			phandle = <0x2d>;
+		};
+	};
+
+	usbphy@f432b000 {
+		usb-vbus-gpio = <0x30 0x04 0x00>;
+		reg-names = "u3host_reg", "u3ext_reg", "s2usbphy_u3port", "s3usbphy_u3port";
+		reg = <0x00 0xf432b000 0x00 0x20 0x00 0xf432b04c 0x00 0x10 0x00 0xf4337000 0x00 0x1000 0x00 0xf4338000 0x00 0x1000>;
+		ranges;
+		phy_data_verB = "revB v1.0 (2022.02.24)";
+		phy_data_verA = "revA v1.1 (2021.10.28)";
+		phy_data_arrayB = [ac cc 70 00 63 13 30 d1 42 4c c6 10 a9 05 ef 2e 10 00 70 5e f8 e8 00 03 0b 66 02 41 00 38 00 01 42 4c 40 4c 42 4c];
+		phy_data_arrayA = <0xaccc7000 0x631330d1 0x424ca610 0xb905ef2e 0x1000705e 0xf8e80003 0xb660241 0x380001>;
+		phy_data_addrB = [01 04 05 08 09 0a 0b 0d 0e 20 21 22 23 27 2b 33 09 09 09];
+		phy_data_addrA = <0x1040508 0x90a0b0d 0xe202122 0x23272b33>;
+		phys = <0x2e 0x2f>;
+		phymask = <0x01>;
+		phy-names = "s2usb3-phy", "s3usb3-phy";
+		phandle = <0x32>;
+		compatible = "realtek,taurus-usb3phy";
+		#size-cells = <0x02>;
+		#address-cells = <0x02>;
+	};
+
+	usb3-xhci@f0200000 {
+		usb-phy = <0x31 0x32>;
+		snps,parkmode-disable-ss-quirk;
+		reg-names = "usb3-xhci-reg";
+		reg = <0x00 0xf0200000 0x00 0x80000>;
+		ranges;
+		interrupts = <0x00 0x42 0x04>;
+		interrupt-parent = <0x01>;
+		dr_mode = "host";
+		compatible = "snps,dwc3";
+		#size-cells = <0x02>;
+		#address-cells = <0x02>;
+	};
+
+	uart@f43291e0 {
+		reg = <0x00 0xf43291e0 0x00 0x30>;
+		interrupts = <0x00 0x05 0x04>;
+		device_type = "serial";
+		compatible = "cortina,serial";
+		clocks = <0x09>;
+	};
+
+	uart@f43291b0 {
+		wakeup-source;
+		reg = <0x00 0xf43291b0 0x00 0x30>;
+		interrupts = <0x00 0x04 0x04>;
+		device_type = "serial";
+		compatible = "cortina,serial";
+		clocks = <0x09>;
+	};
+
+	trng@90600200 {
+		self-test;
+		reg = <0x00 0x90600200 0x00 0x68>;
+		interrupts = <0x00 0x3b 0x04>;
+		interrupt-parent = <0x01>;
+		compatible = "realtek,trng";
+	};
+
+	timer {
+		interrupts = <0x01 0x0d 0xff08 0x01 0x0e 0xff08 0x01 0x0b 0xff08 0x01 0x0a 0xff08>;
+		interrupt-parent = <0x01>;
+		compatible = "arm,armv8-timer";
+		clock-frequency = <0x17d7840>;
+	};
+
+	thermal@0xf4320264 {
+		tms-reg-b = "", "7@";
+		tms-reg-a = <0x7f80000>;
+		status = "okay";
+		reg = <0x00 0xf4320264 0x00 0x10>;
+		phandle = <0x07>;
+		deviation = <0x1388>;
+		compatible = "cortina,thermal-sensor";
+		#thermal-sensor-cells = <0x00>;
+	};
+
+	thermal-zones {
+
+		cpu-thermal {
+			thermal-sensors = <0x07>;
+			polling-delay-passive = <0x1f4>;
+			polling-delay = <0xbb8>;
+		};
+	};
+
+	ssp0@f7001b80 {
+		reg-names = "ssp", "dma-glb", "dma-ssp", "dma-int-tx", "dma-int-rx", "dma-int-ssp";
+		reg = <0x00 0xf7001b80 0x00 0x80 0x00 0xf7001064 0x00 0x08 0x00 0xf7001a80 0x00 0x80 0x00 0xf7001e18 0x00 0x08 0x00 0xf7001e28 0x00 0x08 0x00 0xf7001e38 0x00 0x08>;
+		interrupts = <0x00 0x11 0x04 0x00 0x12 0x04 0x00 0x13 0x04>;
+		interrupt-parent = <0x01>;
+		interrupt-names = "dma-tx", "dma-rx", "ssp";
+		compatible = "cortina,ca77xx-audio";
+	};
+
+	spi@f4329600 {
+		status = "ok";
+		reg = <0x00 0xf4329600 0x00 0x60>;
+		num-cs = <0x01>;
+		interrupts = <0x00 0x1d 0x04>;
+		cs-gpios = <0x00>;
+		compatible = "snps,dw-apb-ssi";
+		clocks = <0x2b>;
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+	};
+
+	spi@f43290d8 {
+		reg = <0x00 0xf43290d8 0x00 0x40>;
+		interrupts = <0x07>;
+		interrupt-parent = <0x0a>;
+		compatible = "cortina,ca77xx-spi";
+		clocks = <0x09>;
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+
+		slic_spi0@0 {
+			status = "okay";
+			spi-max-frequency = <0x2625a0>;
+			reset-gpio = <0x28 0x03 0x01>;
+			reg = <0x00>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x2a>;
+			compatible = "realtek,support-slic";
+		};
+	};
+
+	spare@f432945c {
+		reg = <0x00 0xf432945c 0x00 0x04>;
+		compatible = "realtek,rtk_spare_reg";
+	};
+
+	soc_clks {
+		reg = <0x00 0xf4320000 0x00 0x1d0>;
+		compatible = "cortina,rtl8277c-soc-clks";
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+
+		pll_fpll {
+			phandle = <0x36>;
+			compatible = "cortina,rtl8277c-pll-fpll-clk";
+			clocks = <0x35>;
+			#clock-cells = <0x00>;
+		};
+
+		pll_epll {
+			phandle = <0x3e>;
+			compatible = "cortina,rtl8277c-pll-epll-clk";
+			clocks = <0x35>;
+			#clock-cells = <0x00>;
+		};
+
+		pll_cpll {
+			phandle = <0x37>;
+			compatible = "cortina,rtl8277c-pll-cpll-clk";
+			clocks = <0x35>;
+			#clock-cells = <0x00>;
+		};
+
+		mux_peaxi {
+			operate-shift = [16];
+			compatible = "cortina,mux-pe-clk";
+			clocks = <0x3d 0x3c>;
+			#clock-cells = <0x00>;
+		};
+
+		mux_pe {
+			phandle = <0x3c>;
+			operate-shift = [06];
+			compatible = "cortina,mux-pe-clk";
+			clocks = <0x39 0x3a>;
+			#clock-cells = <0x00>;
+		};
+
+		mux_cpu {
+			phandle = <0x3b>;
+			operate-shift = [0b];
+			compatible = "cortina,mux-cpu-clk";
+			clocks = <0x37 0x38>;
+			#clock-cells = <0x00>;
+		};
+
+		gate_pcie2 {
+			phandle = <0x1b>;
+			operate-shift = [0e];
+			compatible = "cortina,gate-config-clk";
+			#clock-cells = <0x00>;
+		};
+
+		gate_pcie1 {
+			phandle = <0x16>;
+			operate-shift = [0c];
+			compatible = "cortina,gate-config-clk";
+			#clock-cells = <0x00>;
+		};
+
+		gate_pcie0 {
+			phandle = <0x0e>;
+			operate-shift = [0a];
+			compatible = "cortina,gate-config-clk";
+			#clock-cells = <0x00>;
+		};
+
+		factor_usb_suspend {
+			fixed-div = <0xc8>;
+			compatible = "cortina,fixed-factor-clk";
+			clocks = <0x3e>;
+			#clock-cells = <0x00>;
+		};
+
+		factor_peripheral {
+			fixed-div = <0x10>;
+			compatible = "cortina,fixed-factor-clk";
+			clocks = <0x3e>;
+			#clock-cells = <0x00>;
+		};
+
+		div_trc {
+			operate-width = [07];
+			operate-shift = [0c];
+			compatible = "cortina,div-cpll-clk";
+			clocks = <0x3b>;
+			#clock-cells = <0x00>;
+		};
+
+		div_peaxi {
+			phandle = <0x3d>;
+			operate-width = [06];
+			operate-shift = [10];
+			compatible = "cortina,div-fpll-clk";
+			clocks = <0x3c>;
+			#clock-cells = <0x00>;
+		};
+
+		div_lsaxi {
+			operate-width = [07];
+			operate-shift = [18];
+			compatible = "cortina,div-epll-clk";
+			clocks = <0x3e>;
+			#clock-cells = <0x00>;
+		};
+
+		div_fpll {
+			phandle = <0x39>;
+			operate-width = [06];
+			operate-shift = [00];
+			compatible = "cortina,div-fpll-clk";
+			clocks = <0x36>;
+			#clock-cells = <0x00>;
+		};
+
+		div_f2c {
+			phandle = <0x38>;
+			operate-width = [04];
+			operate-shift = [07];
+			compatible = "cortina,div-cpll-clk";
+			clocks = <0x36>;
+			#clock-cells = <0x00>;
+		};
+
+		div_crypto {
+			operate-width = [07];
+			operate-shift = [00];
+			compatible = "cortina,div-epll-clk";
+			clocks = <0x3e>;
+			#clock-cells = <0x00>;
+		};
+
+		div_cortex {
+			phandle = <0x3f>;
+			operate-width = [06];
+			operate-shift = [00];
+			compatible = "cortina,div-cpll-clk";
+			clocks = <0x3b>;
+			#clock-cells = <0x00>;
+		};
+
+		div_core {
+			operate-width = [07];
+			operate-shift = [08];
+			compatible = "cortina,div-epll-clk";
+			clocks = <0x3e>;
+			#clock-cells = <0x00>;
+		};
+
+		div_cci {
+			operate-width = [07];
+			operate-shift = [08];
+			compatible = "cortina,div-epll2-clk";
+			clocks = <0x3e>;
+			#clock-cells = <0x00>;
+		};
+
+		div_c2f {
+			phandle = <0x3a>;
+			operate-width = [06];
+			operate-shift = [08];
+			compatible = "cortina,div-fpll-clk";
+			clocks = <0x37>;
+			#clock-cells = <0x00>;
+		};
+
+		cpu_daemon {
+			phandle = <0x06>;
+			compatible = "cortina,rtl8277c-cpu-daemon-clk";
+			clocks = <0x35 0x37 0x38 0x3b 0x3f>;
+			#clock-cells = <0x00>;
+		};
+	};
+
+	soc {
+		reg-names = "JTAG_ID", "CLOCK", "STRAP";
+		reg = <0x00 0xf4320000 0x00 0x04 0x00 0xf4320200 0x00 0x44 0x00 0xf43200ac 0x00 0x04>;
+		compatible = "realtek,taurus";
+	};
+
+	sf-ctrl@f4324000 {
+		spi-tx-bus-width = <0x01>;
+		spi-rx-bus-width = <0x01>;
+		reg-names = "qspi-base";
+		reg = <0x04 0xf4324000 0x00 0x50>;
+		compatible = "cortina,ca-qspi";
+		#size-cells = <0x02>;
+		#address-cells = <0x02>;
+
+		spi-nand@0 {
+			reg = <0x00 0x00 0x00 0x00>;
+			compatible = "spi-nand";
+		};
+	};
+
+	rtk_i2s {
+		status = "okay";
+		realtek,platform = <0x33>;
+		compatible = "realtek, sndcard_rtl8277c_dummy";
+
+		test@0 {
+			phandle = <0x33>;
+			compatible = "realtek,platform";
+		};
+	};
+
+	rtk_gpio_led {
+		compatible = "realtek,g3hgu-gpio-led";
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+
+		gpio-led9 {
+			reg = <0x09>;
+			linux,default-trigger = "netdev";
+			led-gpio = <0x28 0x00 0x01>;
+			label = "LED_EPHY3";
+		};
+
+		gpio-led8 {
+			reg = <0x08>;
+			linux,default-trigger = "netdev";
+			led-gpio = <0x28 0x01 0x01>;
+			label = "LED_EPHY2";
+		};
+
+		gpio-led7 {
+			reg = <0x07>;
+			linux,default-trigger = "netdev";
+			led-gpio = <0x28 0x03 0x01>;
+			label = "LED_EPHY1";
+		};
+
+		gpio-led6 {
+			reg = <0x06>;
+			linux,default-trigger = "netdev";
+			led-gpio = <0x28 0x04 0x01>;
+			label = "LED_EPHY0";
+		};
+
+		gpio-led5 {
+			reg = <0x05>;
+			led-gpio = <0x28 0x0c 0x00>;
+			label = "LED_FXS";
+		};
+
+		gpio-led4 {
+			reg = <0x04>;
+			led-gpio = <0x28 0x0b 0x00>;
+			label = "LED_PWR_G";
+		};
+
+		gpio-led3 {
+			reg = <0x03>;
+			led-gpio = <0x28 0x09 0x01>;
+			label = "LED_PON";
+		};
+
+		gpio-led2 {
+			reg = <0x02>;
+			linux,default-trigger = "usbdev";
+			led-gpio = <0x28 0x07 0x00>;
+			label = "LED_USB0";
+		};
+
+		gpio-led12 {
+			led-gpio = <0x28 0x05 0x00>;
+			label = "LED_WPS_G";
+		};
+
+		gpio-led11 {
+			reg = <0x02>;
+			linux,default-trigger = "usbdev";
+			led-gpio = <0x28 0x06 0x01>;
+			label = "LED_USB1";
+		};
+
+		gpio-led1 {
+			reg = <0x01>;
+			led-gpio = <0x28 0x0a 0x01>;
+			label = "LED_LOS";
+		};
+
+		gpio-led0 {
+			reg = <0x00>;
+			led-gpio = <0x28 0x02 0x01>;
+			label = "LED_PPP_G";
+			default-state = "off";
+		};
+	};
+
+	rtk_gpio {
+		wps-gpio = <0x30 0x07 0x01>;
+		wifi-gpio = <0x30 0x03 0x01>;
+		compatible = "realtek,g3hgu-gpio";
+		board-reset-gpio = <0x28 0x08 0x01>;
+	};
+
+	rtk_crypto_pe {
+		compatible = "realtek,rtk-crypto-pe";
+	};
+
+	rtk_crypto@90500000 {
+		revision = <0x20200104>;
+		reg = <0x00 0x90500000 0x00 0x8000>;
+		ranges = <0x00 0x00 0x90500000 0x100000>;
+		interrupts = <0x00 0x39 0x04>;
+		interrupt-parent = <0x01>;
+		compatible = "realtek,rtk-crypto";
+		#size-cells = <0x01>;
+		#address-cells = <0x01>;
+	};
+
+	reset-controller@0xf43200a0 {
+		reg = <0x00 0xf43200a0 0x00 0x04>;
+		phandle = <0x12>;
+		compatible = "cortina,rst-mgr";
+		#reset-cells = <0x01>;
+	};
+
+	reset-controller@0xf432009c {
+		reg = <0x00 0xf432009c 0x00 0x04>;
+		phandle = <0x2c>;
+		compatible = "cortina,rst-mgr";
+		#reset-cells = <0x01>;
+	};
+
+	reset-controller@0xf4320098 {
+		reg = <0x00 0xf4320098 0x00 0x04>;
+		phandle = <0x11>;
+		compatible = "cortina,rst-mgr";
+		#reset-cells = <0x01>;
+	};
+
+	reset-controller@0xf4320094 {
+		reg = <0x00 0xf4320094 0x00 0x04>;
+		phandle = <0x23>;
+		compatible = "cortina,rst-mgr";
+		#reset-cells = <0x01>;
+	};
+
+	reserved-memory {
+		ranges;
+		#size-cells = <0x02>;
+		#address-cells = <0x02>;
+
+		tz_smc_buf {
+			reg = <0x00 0xeeff000 0x00 0x1000>;
+			no-map;
+		};
+
+		tz_buffer {
+			reg = <0x00 0xffc0000 0x00 0x40000>;
+			no-map;
+		};
+
+		ddr_noncache_buffer@0x09000000 {
+			reg = <0x00 0x9000000 0x00 0x16ee800>;
+			phandle = <0x25>;
+		};
+
+		ddr_cache_buffer@0x0bc48000 {
+			reg = <0x00 0xbc48000 0x00 0x10000>;
+			phandle = <0x24>;
+		};
+	};
+
+	psci {
+		method = "smc";
+		compatible = "arm,psci-0.2";
+	};
+
+	protect@9030304c {
+		reg = <0x00 0x9030304c 0x00 0x8000>;
+		ranges = <0x00 0x00 0x9030304c 0x100000>;
+		compatible = "realtek,rtl8277c-protect";
+		#size-cells = <0x01>;
+		#address-cells = <0x01>;
+	};
+
+	pinctrl@0xf43200f0 {
+		reg = <0x00 0xf43200f0 0x00 0x24>;
+		phandle = <0x0b>;
+		compatible = "cortina,g3-pinctrl";
+
+		voip_spi {
+			phandle = <0x2a>;
+
+			data_signals {
+				pins = "GPIO_200", "GPIO_201", "GPIO_202", "GPIO_203", "PMUX_106";
+				function = "multi-fn";
+			};
+		};
+
+		uart3_active {
+
+			data_signals {
+				pins = "GPIO_002", "GPIO_003", "PMUX_005";
+				function = "multi-fn";
+			};
+		};
+
+		uart2_active {
+
+			data_signals {
+				pins = "GPIO_000", "GPIO_001", "PMUX_004";
+				function = "multi-fn";
+			};
+		};
+
+		uart0_active {
+
+			data_signals {
+				pins = "PMUX_003";
+				function = "multi-fn";
+			};
+		};
+
+		ssp {
+			phandle = <0x34>;
+
+			data_signals {
+				pins = "GPIO_206", "GPIO_207", "GPIO_208", "GPIO_209", "GPIO_210", "GPIO_211", "PMUX_104";
+				function = "multi-fn";
+			};
+		};
+
+		spi_cs4 {
+
+			data_signals {
+				pins = "GPIO_007", "PMUX_009";
+				function = "multi-fn";
+			};
+		};
+
+		spi_cs3 {
+
+			data_signals {
+				pins = "GPIO_006", "PMUX_008";
+				function = "multi-fn";
+			};
+		};
+
+		spi_cs2 {
+
+			data_signals {
+				pins = "GPIO_005", "PMUX_007";
+				function = "multi-fn";
+			};
+		};
+
+		spi_cs1 {
+
+			data_signals {
+				pins = "GPIO_004", "PMUX_006";
+				function = "multi-fn";
+			};
+		};
+
+		spidma {
+
+			data_signals {
+				pins = "GPIO_006", "GPIO_007", "GPIO_013", "GPIO_014", "PMUX_105";
+				function = "multi-fn";
+			};
+		};
+
+		rgmii_default {
+
+			data_signals {
+				pins = "GPIO_313", "GPIO_314", "GPIO_315", "GPIO_316", "GPIO_317", "GPIO_318", "GPIO_319", "GPIO_320", "GPIO_321", "GPIO_322", "GPIO_323", "GPIO_324", "PMUX_114";
+				function = "multi-fn";
+			};
+		};
+
+		mdio_default {
+
+			data_signals {
+				pins = "GPIO_402", "GPIO_403", "PMUX_111";
+				function = "multi-fn";
+			};
+		};
+
+		led_ctrl_active {
+
+			data_signals {
+				pins = "GPIO_011", "GPIO_012", "PMUX_019";
+				function = "multi-fn";
+			};
+		};
+
+		i2c0_default {
+			phandle = <0x29>;
+
+			data_signals {
+				pins = "GPIO_204", "GPIO_205", "PMUX_120";
+				function = "multi-fn";
+			};
+		};
+	};
+
+	phy@0xf43200c4 {
+		reg-names = "control", "power";
+		reg = <0x00 0xf43200c4 0x00 0x20 0x00 0xf432036c 0x00 0x04>;
+		compatible = "realtek,taurus-phy";
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+
+		phy@9 {
+			reg = <0x09>;
+			#phy-cells = <0x00>;
+		};
+
+		phy@7 {
+			serdes-reg = <0x00 0xf4600000 0x00 0x1000>;
+			reg = <0x07>;
+			phandle = <0x1f>;
+			#phy-cells = <0x00>;
+		};
+
+		phy@6 {
+			reg = <0x06>;
+			phandle = <0x2f>;
+			#phy-cells = <0x00>;
+		};
+
+		phy@5 {
+			reg = <0x05>;
+			phandle = <0x2e>;
+			#phy-cells = <0x00>;
+		};
+
+		phy@4 {
+			reg = <0x04>;
+			phandle = <0x1a>;
+			#phy-cells = <0x00>;
+		};
+
+		phy@3 {
+			reg = <0x03>;
+			phandle = <0x15>;
+			#phy-cells = <0x00>;
+		};
+
+		phy@2 {
+			reg = <0x02>;
+			phandle = <0x14>;
+			#phy-cells = <0x00>;
+		};
+
+		phy@1 {
+			reg = <0x01>;
+			phandle = <0x0d>;
+			#phy-cells = <0x00>;
+		};
+
+		phy@0 {
+			reg = <0x00>;
+			phandle = <0x0c>;
+			#phy-cells = <0x00>;
+		};
+	};
+
+	pe_reset {
+		duration-ms = <0x64>;
+		compatible = "rtk,taurus-pe-reset";
+		#reset-cells = <0x01>;
+	};
+
+	per_ictl@f4329004 {
+		reg = <0x00 0xf4329004 0x00 0x10>;
+		phandle = <0x0a>;
+		interrupts = <0x00 0x02 0x04>;
+		interrupt-parent = <0x01>;
+		interrupt-controller;
+		export-irq;
+		compatible = "cortina,per-ictl";
+		#interrupt-cells = <0x01>;
+	};
+
+	pcie@f4327000 {
+		status = "disabled";
+		serdes-cfg-verB = "revB v1.5 (2023.12.13)";
+		serdes-cfg-verA = "revA v1.3 (2022.04.22)";
+		serdes-cfg-dataB = <0x04 0xa855 0x08 0x60c6 0x18 0x1f 0x20 0x3591 0x28 0xf670 0x2c 0xa90d 0x34 0xf71a 0x38 0x1000 0x70 0x2000 0x74 0xda1f 0x78 0x66eb 0x80 0xd477 0x88 0x23 0x8c 0xb66 0x90 0x4f30 0xa0 0xf802 0xbc 0x7055 0xc8 0xf0f3 0x24 0x500c 0x24 0x520c 0x104 0xa84a 0x108 0x60c6 0x118 0x1f 0x120 0x3591 0x128 0xf670 0x12c 0xa90d 0x134 0xf71a 0x138 0x1000 0x170 0x2000 0x174 0xda1f 0x180 0xd479 0x184 0x55aa 0x188 0x23 0x18c 0xb66 0x190 0x4f0c 0x1a0 0xf802 0x1bc 0x704a 0x1c8 0xf0f3 0x124 0x500c 0x124 0x520c>;
+		serdes-cfg-dataA = <0x04 0xa855 0x18 0x0a 0x20 0x3591 0x28 0x8670 0x2c 0xb90d 0x34 0xf71a 0x38 0x1000 0x70 0x2000 0x74 0xda1f 0x78 0x66eb 0x80 0xd477 0x88 0x23 0x8c 0xb66 0x90 0x4f30 0xa0 0xf802 0xbc 0x7055 0x24 0x500c 0x24 0x520c 0x104 0xa84a 0x118 0x0a 0x120 0x3591 0x128 0x8650 0x12c 0xb90d 0x134 0xf71a 0x138 0x1000 0x170 0x2000 0x174 0xda1f 0x180 0xd477 0x184 0x55aa 0x188 0x23 0x18c 0xb66 0x1a0 0xf802 0x1bc 0x704a 0x124 0x500c 0x124 0x520c>;
+		resets = <0x11 0x08 0x12 0x02 0x1e>;
+		reset-names = "core_reset", "phy_reset", "device_reset";
+		reg-names = "glbl_regs", "rc_dbi", "config", "iatu", "serdes_phy";
+		reg = <0x00 0xf4327000 0x00 0x400 0x00 0xc0000000 0x00 0x1000 0x00 0xc0001000 0x00 0x2000 0x00 0xc0300000 0x00 0x100000 0x00 0xf4337000 0x00 0x1000>;
+		ready-time = [00 32];
+		ranges = <0x81000000 0x00 0x00 0x00 0xc0003000 0x00 0x10000 0x82000000 0x00 0xc0400000 0x00 0xc0400000 0x00 0xfc00000>;
+		phys = <0x1a>;
+		phy-names = "pcie-phy0";
+		num-viewport = <0x01>;
+		num-lanes = <0x01>;
+		linux,pci-domain = <0x02>;
+		iommus = <0x1c>;
+		interrupts = <0x00 0x32 0x04 0x00 0x33 0x04 0x00 0x34 0x04 0x00 0x35 0x04>;
+		interrupt-parent = <0x01>;
+		interrupt-map-mask = <0x00 0x00 0x00 0x07>;
+		interrupt-map = <0x00 0x00 0x00 0x01 0x1d 0x00 0x00 0x00 0x00 0x02 0x1d 0x01 0x00 0x00 0x00 0x03 0x1d 0x02 0x00 0x00 0x00 0x04 0x1d 0x03>;
+		id = <0x02>;
+		device_type = "pci";
+		compatible = "cortina,venus-pcie";
+		clocks = <0x1b>;
+		bus-range = <0x00 0x00>;
+		#size-cells = <0x02>;
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x03>;
+
+		interrupt-controller {
+			phandle = <0x1d>;
+			interrupt-controller;
+			#interrupt-cells = <0x01>;
+			#address-cells = <0x00>;
+		};
+	};
+
+	pcie@f4326000 {
+		status = "okay";
+		serdes-cfg-verB = "revB v1.5 (2023.12.13)";
+		serdes-cfg-verA = "revA v1.3 (2022.04.22)";
+		serdes-cfg-dataB = <0x04 0xa855 0x08 0x60c6 0x18 0x1f 0x20 0x3591 0x28 0xf670 0x2c 0xa90d 0x34 0xf71a 0x38 0x1000 0x74 0xda1f 0x78 0xe0e2 0x80 0xd477 0x88 0x23 0x8c 0xb66 0x90 0x4f30 0xa0 0xf802 0xc0 0x55 0xc8 0xf0f3 0x24 0x500c 0x24 0x520c 0x104 0xa84a 0x108 0x60c6 0x118 0x1f 0x120 0x3591 0x128 0xf670 0x12c 0xa90d 0x134 0xf71a 0x138 0x1000 0x174 0xda1f 0x178 0xe0e2 0x180 0xd479 0x184 0x55aa 0x188 0x23 0x18c 0xb66 0x190 0x4f0c 0x1a0 0xf802 0x1bc 0x3900 0x1c0 0x4a 0x1c8 0xf0f3 0x124 0x500c 0x124 0x520c>;
+		serdes-cfg-dataA = <0x04 0xa855 0x18 0x0a 0x20 0x3591 0x28 0x8670 0x2c 0xb90d 0x34 0xf71a 0x38 0x1000 0x74 0xda1f 0x80 0xd477 0x88 0x23 0x8c 0xb66 0x90 0x4f30 0xa0 0xf802 0xc0 0x55 0x24 0x500c 0x24 0x520c 0x104 0xa84a 0x118 0x0a 0x120 0x3591 0x128 0x8650 0x12c 0xb90d 0x134 0xf71a 0x138 0x1000 0x174 0xda1f 0x180 0xd477 0x184 0x55aa 0x188 0x23 0x18c 0xb66 0x1a0 0xf802 0x1bc 0x3900 0x1c0 0x4a 0x124 0x500c 0x124 0x520c>;
+		resets = <0x11 0x07 0x12 0x01 0x19>;
+		reset-names = "core_reset", "phy_reset", "device_reset";
+		reg-names = "glbl_regs", "rc_dbi", "config", "iatu", "serdes_phy";
+		reg = <0x00 0xf4326000 0x00 0x400 0x00 0xb0000000 0x00 0x1000 0x00 0xb0001000 0x00 0x2000 0x00 0xb0300000 0x00 0x100000 0x00 0xf4335000 0x00 0x2000>;
+		ready-time = [00 32];
+		ranges = <0x81000000 0x00 0x00 0x00 0xb0003000 0x00 0x10000 0x82000000 0x00 0xb0400000 0x00 0xb0400000 0x00 0xfc00000>;
+		phys = <0x14 0x15>;
+		phy-names = "pcie-phy0", "pcie-phy1";
+		num-viewport = <0x01>;
+		num-lanes = <0x01>;
+		linux,pci-domain = <0x01>;
+		irq-affinity = <0x01>;
+		iommus = <0x17>;
+		interrupts = <0x00 0x2e 0x04 0x00 0x2f 0x04 0x00 0x30 0x04 0x00 0x31 0x04>;
+		interrupt-parent = <0x01>;
+		interrupt-map-mask = <0x00 0x00 0x00 0x07>;
+		interrupt-map = <0x00 0x00 0x00 0x01 0x18 0x00 0x00 0x00 0x00 0x02 0x18 0x01 0x00 0x00 0x00 0x03 0x18 0x02 0x00 0x00 0x00 0x04 0x18 0x03>;
+		id = <0x01>;
+		dma-coherent;
+		device_type = "pci";
+		compatible = "cortina,venus-pcie";
+		clocks = <0x16>;
+		bus-range = <0x00 0xff>;
+		#size-cells = <0x02>;
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x03>;
+
+		interrupt-controller {
+			phandle = <0x18>;
+			interrupt-controller;
+			#interrupt-cells = <0x01>;
+			#address-cells = <0x00>;
+		};
+	};
+
+	pcie@f4325000 {
+		status = "okay";
+		serdes-cfg-verB = "revB v1.5 (2023.12.13)";
+		serdes-cfg-verA = "revA v1.3 (2022.04.22)";
+		serdes-cfg-dataB = <0x04 0xa855 0x08 0x60c6 0x18 0x1f 0x20 0x3591 0x28 0xf670 0x2c 0xa90d 0x34 0xf71a 0x38 0x1000 0x74 0xda1f 0x78 0xe0e2 0x80 0xd477 0x88 0x23 0x8c 0xb66 0x90 0x4f30 0xa0 0xf802 0xc0 0x55 0xc8 0xf0f3 0x24 0x520c 0x104 0xa84a 0x108 0x60c6 0x118 0x1f 0x120 0x3591 0x128 0xf670 0x12c 0xa90d 0x134 0xf71a 0x138 0x1000 0x174 0xda1f 0x178 0xe0e2 0x180 0xd479 0x184 0x55aa 0x188 0x23 0x18c 0xb66 0x190 0x4f0c 0x1a0 0xf802 0x1bc 0x3900 0x1c0 0x4a 0x1c8 0xf0f3 0x124 0x520c>;
+		serdes-cfg-dataA = <0x04 0xa855 0x18 0x0a 0x20 0x3591 0x28 0x8670 0x2c 0xb90d 0x34 0xf71a 0x38 0x1000 0x74 0xda1f 0x80 0xd477 0x88 0x23 0x8c 0xb66 0x90 0x4f30 0xa0 0xf802 0xc0 0x55 0x24 0x500c 0x24 0x520c 0x104 0xa84a 0x118 0x0a 0x120 0x3591 0x128 0x8650 0x12c 0xb90d 0x134 0xf71a 0x138 0x1000 0x174 0xda1f 0x180 0xd477 0x184 0x55aa 0x188 0x23 0x18c 0xb66 0x1a0 0xf802 0x1bc 0x3900 0x1c0 0x4a 0x124 0x500c 0x124 0x520c>;
+		resets = <0x11 0x06 0x12 0x00 0x13>;
+		reset-names = "core_reset", "phy_reset", "device_reset";
+		reg-names = "glbl_regs", "rc_dbi", "config", "iatu", "serdes_phy";
+		reg = <0x00 0xf4325000 0x00 0x400 0x00 0xa0000000 0x00 0x1000 0x00 0xa0001000 0x00 0x2000 0x00 0xa0300000 0x00 0x100000 0x00 0xf4333000 0x00 0x2000>;
+		ready-time = [00 96];
+		ranges = <0x81000000 0x00 0x00 0x00 0xa0003000 0x00 0x10000 0x82000000 0x00 0xa0400000 0x00 0xa0400000 0x00 0xfc00000>;
+		phys = <0x0c 0x0d>;
+		phy-names = "pcie-phy0", "pcie-phy1";
+		num-viewport = <0x01>;
+		num-lanes = <0x01>;
+		linux,pci-domain = <0x00>;
+		irq-affinity = <0x01>;
+		iommus = <0x0f>;
+		interrupts = <0x00 0x2a 0x04 0x00 0x2b 0x04 0x00 0x2c 0x04 0x00 0x2d 0x04>;
+		interrupt-parent = <0x01>;
+		interrupt-map-mask = <0x00 0x00 0x00 0x07>;
+		interrupt-map = <0x00 0x00 0x00 0x01 0x10 0x00 0x00 0x00 0x00 0x02 0x10 0x01 0x00 0x00 0x00 0x03 0x10 0x02 0x00 0x00 0x00 0x04 0x10 0x03>;
+		id = <0x00>;
+		dma-coherent;
+		device_type = "pci";
+		compatible = "cortina,venus-pcie";
+		clocks = <0x0e>;
+		bus-range = <0x00 0xff>;
+		#size-cells = <0x02>;
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x03>;
+
+		interrupt-controller {
+			phandle = <0x10>;
+			interrupt-controller;
+			#interrupt-cells = <0x01>;
+			#address-cells = <0x00>;
+		};
+	};
+
+	otp@0xfff80300 {
+		reg = <0x00 0xfff80300 0x00 0x100>;
+		redundant;
+		ngroups = <0x100>;
+		compatible = "cortina,cortina-otp";
+		#size-cells = <0x01>;
+		#address-cells = <0x01>;
+
+		uuid@0x74 {
+			reg = <0x74 0x04>;
+		};
+
+		patch@0x84 {
+			reg = <0x84 0x10>;
+			phandle = <0x22>;
+		};
+
+		param@0x80 {
+			reg = <0x80 0x04>;
+			phandle = <0x20>;
+		};
+
+		hvsid@0x78 {
+			reg = <0x78 0x04>;
+		};
+
+		calib@0x94 {
+			reg = <0x94 0x20>;
+			phandle = <0x21>;
+		};
+	};
+
+	ni_hv_ictl@0xf430a414 {
+		reg = <0x00 0xf430a414 0x00 0x08>;
+		phandle = <0x27>;
+		interrupts = <0x00>;
+		interrupt-parent = <0x08>;
+		interrupt-controller;
+		compatible = "cortina,per-ictl";
+		#interrupt-cells = <0x01>;
+	};
+
+	ne_ictl@0xf4320164 {
+		reg = <0x00 0xf4320164 0x00 0x10>;
+		phandle = <0x08>;
+		interrupts = <0x00 0x01 0x04>;
+		interrupt-parent = <0x01>;
+		interrupt-controller;
+		compatible = "cortina,per-ictl";
+		#interrupt-cells = <0x01>;
+	};
+
+	memory {
+		reg = <0x00 0x00 0x00 0x20000000>;
+		device_type = "memory";
+	};
+
+	ldma@90301240 {
+		reg = <0x00 0x90301240 0x00 0x40 0x00 0x90301600 0x00 0x40 0x00 0x90301000 0x00 0x60 0x00 0x903011a0 0x00 0x10>;
+		ldma-irq-mux = <0x01>;
+		ldma-channel-id = <0x01>;
+		interrupts = <0x00 0x22 0x04>;
+		dma-coherent;
+		compatible = "cortina,adma";
+	};
+
+	ldma@90301200 {
+		reg = <0x00 0x90301200 0x00 0x40 0x00 0x90301600 0x00 0x40 0x00 0x90301000 0x00 0x60 0x00 0x903011a0 0x00 0x10>;
+		ldma-irq-mux = <0x00>;
+		ldma-channel-id = <0x00>;
+		interrupts = <0x00 0x21 0x04>;
+		dma-coherent;
+		compatible = "cortina,adma";
+	};
+
+	interrupt-controller@4f8000000 {
+		reg = <0x04 0xf8000000 0x00 0x10000 0x04 0xf8040000 0x00 0x80000>;
+		phandle = <0x01>;
+		interrupts = <0x01 0x09 0x04>;
+		interrupt-controller;
+		compatible = "arm,gic-v3";
+		#redistributor-regions = <0x01>;
+		#interrupt-cells = <0x03>;
+	};
+
+	i2s@f7100000 {
+		reg-names = "i2s_reg", "glb_reg", "psds_reg";
+		reg = <0x00 0xf7100000 0x00 0x44 0x00 0xf4320000 0x00 0x200 0x00 0xf550a000 0x00 0x64>;
+		interrupts = <0x00 0x20 0x04>;
+		interrupt-parent = <0x01>;
+		compatible = "realtek,i2s";
+	};
+
+	i2c@f4329188 {
+		timeout = <0x3e8>;
+		status = "disabled";
+		retries = <0x03>;
+		reg = <0x00 0xf4329188 0x00 0x28>;
+		interrupts = <0x1a>;
+		interrupt-parent = <0x0a>;
+		device_type = "i2c";
+		compatible = "cortina,ca77xx-i2c";
+		clocks = <0x09>;
+		clock-frequency = <0x186a0>;
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+	};
+
+	i2c@f4329160 {
+		timeout = <0x3e8>;
+		retries = <0x03>;
+		reg = <0x00 0xf4329160 0x00 0x28>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x29>;
+		interrupts = <0x0d>;
+		interrupt-parent = <0x0a>;
+		device_type = "i2c";
+		compatible = "cortina,ca77xx-i2c";
+		clocks = <0x09>;
+		clock-frequency = <0x186a0>;
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+	};
+
+	gpio-reset {
+		compatible = "linux,gpio-reset";
+
+		xgphy_device {
+			gpios = <0x40 0x00 0x00>;
+			asserted-state = <0x03>;
+			#reset-cells = <0x00>;
+		};
+
+		pcie2_device {
+			status = "disabled";
+			phandle = <0x1e>;
+			gpios = <0x30 0xff 0x01>;
+			duration-ms = <0x0a>;
+			asserted-state = <0x02>;
+			#reset-cells = <0x00>;
+		};
+
+		pcie1_device {
+			phandle = <0x19>;
+			gpios = <0x30 0x06 0x01>;
+			duration-ms = <0x0a>;
+			asserted-state = <0x02>;
+			#reset-cells = <0x00>;
+		};
+
+		pcie0_device {
+			phandle = <0x13>;
+			gpios = <0x30 0x05 0x01>;
+			duration-ms = <0x96>;
+			asserted-state = <0x02>;
+			#reset-cells = <0x00>;
+		};
+	};
+
+	gpio-keys {
+		compatible = "gpio-keys";
+		autorepeat;
+
+		btn_wifi {
+			linux,code = <0xee>;
+			label = "btn,wifi";
+			gpios = <0x30 0x03 0x01>;
+		};
+
+		btn_reset {
+			linux,code = <0x198>;
+			label = "btn,reset";
+			gpios = <0x28 0x08 0x01>;
+		};
+
+		btn_led {
+			linux,code = <0x21e>;
+			label = "btn,led";
+			gpios = <0x30 0x07 0x01>;
+		};
+	};
+
+	gpio-controller@f43292c0 {
+		reg = <0x00 0xf43292c0 0x00 0xb4 0x00 0xf4320100 0x00 0x14>;
+		id = <0x00>;
+		compatible = "cortina,ca77xx-gpio";
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+
+		bank@4 {
+			reg = <0x04>;
+			phandle = <0x40>;
+			ngpios = <0x11>;
+			interrupts = <0x0c>;
+			interrupt-parent = <0x0a>;
+			interrupt-controller;
+			gpio-ranges = <0x0b 0x00 0x80 0x20>;
+			gpio-controller;
+			#interrupt-cells = <0x02>;
+			#gpio-cells = <0x02>;
+		};
+
+		bank@3 {
+			reg = <0x03>;
+			phandle = <0x30>;
+			ngpios = <0x19>;
+			interrupts = <0x0b>;
+			interrupt-parent = <0x0a>;
+			interrupt-controller;
+			gpio-ranges = <0x0b 0x00 0x60 0x20>;
+			gpio-controller;
+			#interrupt-cells = <0x02>;
+			#gpio-cells = <0x02>;
+		};
+
+		bank@2 {
+			reg = <0x02>;
+			ngpios = <0x0c>;
+			interrupts = <0x0a>;
+			interrupt-parent = <0x0a>;
+			interrupt-controller;
+			gpio-ranges = <0x0b 0x00 0x40 0x20>;
+			gpio-controller;
+			#interrupt-cells = <0x02>;
+			#gpio-cells = <0x02>;
+		};
+
+		bank@1 {
+			reg = <0x01>;
+			ngpios = <0x11>;
+			interrupts = <0x09>;
+			interrupt-parent = <0x0a>;
+			interrupt-controller;
+			gpio-ranges = <0x0b 0x00 0x20 0x20>;
+			gpio-controller;
+			#interrupt-cells = <0x02>;
+			#gpio-cells = <0x02>;
+		};
+
+		bank@0 {
+			reg = <0x00>;
+			phandle = <0x28>;
+			ngpios = <0x10>;
+			interrupts = <0x08>;
+			interrupt-parent = <0x0a>;
+			interrupt-controller;
+			gpio-ranges = <0x0b 0x00 0x00 0x20>;
+			gpio-controller;
+			#interrupt-cells = <0x02>;
+			#gpio-cells = <0x02>;
+		};
+	};
+
+	g3_dw_pclk {
+		phandle = <0x2b>;
+		compatible = "fixed-clock";
+		clock-frequency = <0x5f5e100>;
+		#clock-cells = <0x00>;
+	};
+
+	g3_apb_pclk {
+		phandle = <0x09>;
+		compatible = "fixed-clock";
+		clock-frequency = <0x7735940>;
+		#clock-cells = <0x00>;
+	};
+
+	fixed_reference {
+		phandle = <0x35>;
+		compatible = "fixed-clock";
+		clock-frequency = <0x17d7840>;
+		clock-accuracy = <0x2710>;
+		#clock-cells = <0x00>;
+	};
+
+	ext_gphy {
+		port_mapping_phyAddr = <0x06 0x06>;
+		num-cells = <0x02>;
+		compatible = "realtek,ext-gphy";
+	};
+
+	ethernet@f4300000 {
+		resets = <0x11 0x00 0x11 0x01 0x11 0x02 0x11 0x03 0x11 0x04 0x11 0x05 0x12 0x07 0x12 0x08 0x11 0x1e 0x23 0x03>;
+		reset-names = "ni_reset", "l2fe_reset", "l2tm_reset", "l3fe_reset", "sdram_reset", "tqm_reset", "phy_sdsif_reset", "phy_sgmii_reset", "ptp_timer_reset", "ptp_reset";
+		reg = <0x04 0xf4300000 0x00 0x10000 0x04 0xf4320164 0x00 0x10 0x04 0xf4329118 0x00 0x48 0x00 0xf4500000 0x00 0x2000 0x04 0xf7001000 0x00 0x1000 0x00 0x80000000 0x00 0x3c000 0x00 0xbc48000 0x00 0x10000 0x01 0x9000000 0x00 0x16ee800 0x04 0xf5500000 0x00 0xc000 0x04 0xf4320000 0x00 0x300 0x04 0xf432d000 0x00 0x20b8 0x04 0xf4600000 0x00 0x100000 0x04 0xf550c000 0x00 0x1000 0x04 0xf433a000 0x00 0x2000 0x04 0xf550d000 0x00 0x1000 0x04 0xf4700000 0x00 0x100 0x00 0x90301000 0x00 0x2000 0x04 0xf4333000 0x00 0x6000>;
+		phys = <0x1f>;
+		phy-names = "sgmii-phy";
+		nvmem-cells = <0x20 0x21 0x22>;
+		nvmem-cell-names = "param", "calibration", "phy_patch";
+		memory-region = <0x24 0x25>;
+		interrupts = <0x00 0x54 0x04 0x00 0x55 0x04 0x00 0x56 0x04 0x00 0x57 0x04 0x00 0x58 0x04 0x00 0x59 0x04 0x00 0x5a 0x04 0x00 0x5b 0x04 0x00 0x4b 0x04 0x00 0x4c 0x04 0x00 0x4d 0x04 0x00 0x4e 0x04 0x00 0x47 0x04 0x00 0x48 0x04 0x00 0x49 0x04 0x00 0x4a 0x04>;
+		interrupt-parent = <0x01>;
+		compatible = "cortina,ni-interface";
+
+		pon_ictl@0 {
+			interrupts = <0x05>;
+			interrupt-parent = <0x08>;
+		};
+
+		ni_sfi_los_int@0 {
+			interrupts = <0x02 0x03>;
+			interrupt-parent = <0x28>;
+			interrupt-names = "SFI LOS ITNT";
+		};
+
+		ni_sfi_int@0 {
+			interrupts = <0x16>;
+			interrupt-parent = <0x27>;
+			interrupt-names = "SFI ITNT";
+		};
+
+		ni_ptp_ictl@0xf430439c {
+			interrupts = <0x05>;
+			interrupt-parent = <0x08>;
+			interrupt-controller;
+			compatible = "cortina,per-ictl";
+			#interrupt-cells = <0x01>;
+		};
+
+		ni_gphy_ictl@0 {
+			interrupts = <0x00 0x3d 0x04 0x00 0x3e 0x04 0x00 0x3f 0x04 0x00 0x40 0x04>;
+			interrupt-parent = <0x01>;
+		};
+
+		ethernet@1 {
+			local-mac-address = [00 00 00 00 00 00];
+		};
+
+		ethernet@0 {
+			local-mac-address = [00 00 00 00 00 00];
+		};
+
+		dying_gasp@0 {
+			interrupts = <0x18>;
+			interrupt-parent = <0x0a>;
+			interrupt-names = "DYING GASP";
+		};
+
+		dma_lso_vp11_int@11 {
+			interrupts = <0x0b>;
+			interrupt-parent = <0x26>;
+			interrupt-names = "DMA_LSO_VP11_INT";
+		};
+
+		dma_lso_vp10_int@10 {
+			interrupts = <0x0a>;
+			interrupt-parent = <0x26>;
+			interrupt-names = "DMA_LSO_VP10_INT";
+		};
+
+		dma_lso_int@12 {
+			interrupts = <0x0c>;
+			interrupt-parent = <0x26>;
+			interrupt-names = "DMA_LSO_INT";
+		};
+
+		dg_int@24 {
+			interrupts = <0x18>;
+			interrupt-parent = <0x0a>;
+			interrupt-names = "DG_INT";
+		};
+	};
+
+	emmc@f4400400 {
+		resets = <0x11 0x1c>;
+		reset-names = "sd_reset";
+		reg = <0x00 0xf4400400 0x00 0x1b1 0x00 0xf4320350 0x00 0x18 0x00 0xf432009c 0x00 0x04>;
+		non-removable;
+		no-sdio;
+		no-sd;
+		mmc-hs200-1_8v;
+		mmc-ddr-3_3v;
+		mmc-ddr-1_8v;
+		max-frequency = <0xbebc200>;
+		interrupts = <0x00 0x29 0x04>;
+		interrupt-parent = <0x01>;
+		compatible = "Realtek,rtk119x-emmc";
+		cap-mmc-hw-reset;
+		cap-mmc-highspeed;
+		bus-width = <0x08>;
+	};
+
+	dsu-pmu-0 {
+		interrupts = <0x00 0x6a 0x04>;
+		interrupt-parent = <0x01>;
+		cpus = <0x02 0x03 0x04 0x05>;
+		compatible = "arm,dsu-pmu";
+	};
+
+	dma_ssp_ictl@f7001e08 {
+		reg = <0x00 0xf7001e08 0x00 0x08>;
+		interrupts = <0x00 0x10 0x04>;
+		interrupt-parent = <0x01>;
+		interrupt-controller;
+		compatible = "cortina,per-ictl";
+		#interrupt-cells = <0x01>;
+	};
+
+	dma_lso_ictl@0xf7001e00 {
+		reg = <0x00 0xf7001e00 0x00 0x08>;
+		phandle = <0x26>;
+		interrupts = <0x00 0x08 0x04>;
+		interrupt-parent = <0x01>;
+		interrupt-controller;
+		compatible = "cortina,per-ictl";
+		#interrupt-cells = <0x01>;
+	};
+
+	cpus {
+		#size-cells = <0x00>;
+		#address-cells = <0x02>;
+
+		cpu@300 {
+			reg = <0x00 0x300>;
+			phandle = <0x05>;
+			operating-points = <0x124f80 0xf4240 0x10c8e0 0xf4240 0xf4240 0xf4240 0xdbba0 0xf4240 0xc3500 0xf4240 0xaae60 0xf4240 0x98968 0xf4240 0x61a80 0xf4240>;
+			enable-method = "psci";
+			device_type = "cpu";
+			compatible = "arm,cortex-a55", "arm,armv8";
+			clocks = <0x06>;
+			clock-names = "cpu";
+			#cooling-cells = <0x02>;
+		};
+
+		cpu@200 {
+			reg = <0x00 0x200>;
+			phandle = <0x04>;
+			operating-points = <0x124f80 0xf4240 0x10c8e0 0xf4240 0xf4240 0xf4240 0xdbba0 0xf4240 0xc3500 0xf4240 0xaae60 0xf4240 0x98968 0xf4240 0x61a80 0xf4240>;
+			enable-method = "psci";
+			device_type = "cpu";
+			compatible = "arm,cortex-a55", "arm,armv8";
+			clocks = <0x06>;
+			clock-names = "cpu";
+			#cooling-cells = <0x02>;
+		};
+
+		cpu@100 {
+			reg = <0x00 0x100>;
+			phandle = <0x03>;
+			operating-points = <0x124f80 0xf4240 0x10c8e0 0xf4240 0xf4240 0xf4240 0xdbba0 0xf4240 0xc3500 0xf4240 0xaae60 0xf4240 0x98968 0xf4240 0x61a80 0xf4240>;
+			enable-method = "psci";
+			device_type = "cpu";
+			compatible = "arm,cortex-a55", "arm,armv8";
+			clocks = <0x06>;
+			clock-names = "cpu";
+			#cooling-cells = <0x02>;
+		};
+
+		cpu@0 {
+			reg = <0x00 0x00>;
+			phandle = <0x02>;
+			operating-points = <0x124f80 0xf4240 0x10c8e0 0xf4240 0xf4240 0xf4240 0xdbba0 0xf4240 0xc3500 0xf4240 0xaae60 0xf4240 0x98968 0xf4240 0x61a80 0xf4240>;
+			enable-method = "psci";
+			device_type = "cpu";
+			compatible = "arm,cortex-a55", "arm,armv8";
+			clocks = <0x06>;
+			clock-names = "cpu";
+			#cooling-cells = <0x02>;
+		};
+
+		cpu-map {
+
+			cluster0 {
+
+				core3 {
+					cpu = <0x05>;
+				};
+
+				core2 {
+					cpu = <0x04>;
+				};
+
+				core1 {
+					cpu = <0x03>;
+				};
+
+				core0 {
+					cpu = <0x02>;
+				};
+			};
+		};
+	};
+
+	chosen {
+		bootargs = "earlycon=serial,0xf43291b0 console=ttyS0,115200 ubi.mtd=4 root=31:8 rootfstype=squashfs swiotlb=noforce mtdparts=ca_spinand_flash:2048K(boot),256K@0x280000(env),256K@0x2C0000(env2),256K@0x300000(static_conf),251648K@0x340000(ubi_device) bootargs_voip_exist=1 bootargs_wlan_exist=1";
+	};
+
+	ca_peri {
+		reg = <0x00 0xf4329018 0x00 0x460 0x00 0xf4320000 0x00 0x60>;
+		interrupts = <0x02>;
+		interrupt-parent = <0x0a>;
+		interrupt-names = "TMR1";
+		compatible = "cortina,ca-peri";
+	};
+
+	audio_ssp {
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <0x34>;
+		compatible = "realtek,ssp_pinctrl";
+	};
+
+	atu@f432c600 {
+		reg-names = "usb1_atu";
+		reg = <0x00 0xf432c600 0x00 0x1c>;
+		compatible = "cortina,atu";
+		coherent-hi-addr = <0x02>;
+		atu-type = <0x00>;
+		#iommu-cells = <0x00>;
+	};
+
+	atu@f432c500 {
+		reg-names = "usb0_atu";
+		reg = <0x00 0xf432c500 0x00 0x1c>;
+		compatible = "cortina,atu";
+		coherent-hi-addr = <0x02>;
+		atu-type = <0x00>;
+		#iommu-cells = <0x00>;
+	};
+
+	atu@f432c200 {
+		reg-names = "pcie2_atu";
+		reg = <0x00 0xf432c200 0x00 0x1c>;
+		phandle = <0x1c>;
+		compatible = "cortina,atu";
+		coherent-hi-addr = <0x04>;
+		atu-type = <0x00>;
+		#iommu-cells = <0x00>;
+	};
+
+	atu@f432c100 {
+		reg-names = "pcie1_atu";
+		reg = <0x00 0xf432c100 0x00 0x1c>;
+		phandle = <0x17>;
+		compatible = "cortina,atu";
+		coherent-hi-addr = <0x04>;
+		atu-type = <0x00>;
+		#iommu-cells = <0x00>;
+	};
+
+	atu@f432c000 {
+		reg-names = "pcie0_atu";
+		reg = <0x00 0xf432c000 0x00 0x1c>;
+		phandle = <0x0f>;
+		compatible = "cortina,atu";
+		coherent-hi-addr = <0x04>;
+		atu-type = <0x00>;
+		#iommu-cells = <0x00>;
+	};
+
+	atu@90300100 {
+		reg-names = "pe1_atu";
+		reg = <0x00 0x90300100 0x00 0x20>;
+		keep-init;
+		compatible = "cortina,atu";
+		atu-type = <0x01>;
+		#iommu-cells = <0x00>;
+	};
+
+	atu@90300000 {
+		reg-names = "pe0_atu";
+		reg = <0x00 0x90300000 0x00 0x20>;
+		keep-init;
+		compatible = "cortina,atu";
+		atu-type = <0x01>;
+		#iommu-cells = <0x00>;
+	};
+
+	arm-pmu {
+		interrupts = <0x01 0x07 0x04>;
+		interrupt-parent = <0x01>;
+		compatible = "arm,cortex-a55-pmu";
+	};
+};
